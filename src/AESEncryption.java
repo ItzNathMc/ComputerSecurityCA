@@ -1,12 +1,14 @@
-import javax.crypto.KeyGenerator;
-import javax.crypto.SecretKey;
+import javax.crypto.*;
 import java.io.File;
+import java.io.FileWriter;
+import java.nio.charset.StandardCharsets;
+import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
+import java.util.Base64;
 import java.util.Scanner;
 import java.io.IOException;
 public class AESEncryption {
-    public static void main(String[] args) throws IOException
-    {
+    public static void main(String[] args) throws IOException, NoSuchAlgorithmException {
         Scanner keyboard = new Scanner(System.in);
         int choice = 0;
 
@@ -29,7 +31,7 @@ public class AESEncryption {
         if (choice == 1)
         {
             String pattern="^.+\\.txt$";
-
+            String fileContent = "";
             while (true){
                 System.out.println("Enter file name: ");
                 String fileName = keyboard.nextLine();
@@ -41,18 +43,31 @@ public class AESEncryption {
                 try{
                     File inputFile = new File(fileName);
                     Scanner input = new Scanner(inputFile);
+                    fileContent = "";
                     while (input.hasNext())
                     {
-                        System.out.print(input.next() + " ");
-                        System.out.println();
+                        String current = input.next();
+                        fileContent += current;
+                        fileContent += " ";
                     }
                     break;
                 }catch(Exception FileNotFoundException)
                 {
                     System.out.println("File not found please try again!");
                 }
-            }
 
+
+            }
+            System.out.println(fileContent);
+
+            SecretKey key = generateKey();
+
+            String keyToString = Base64.getEncoder().encodeToString(key.getEncoded());
+            System.out.println("Key Generated : " + keyToString);
+
+            FileWriter writer = new FileWriter("fileName"+"Encrypted.txt");
+            writer.write();
+            writer.close();
         }
 
     }
@@ -72,15 +87,15 @@ public class AESEncryption {
         return keyGen.generateKey();
     }
 
-    public static String encrypt(String plainText, SecretKey key)
-    {
-//for next time:  cipher the plain text and use key to encrypt
+    public static String encrypt(String plainText, SecretKey key) throws Exception { //Cipher documentation taken from https://docs.oracle.com/javase/8/docs/api/javax/crypto/Cipher.html
+        Cipher cipher = Cipher.getInstance("AES");
+        cipher.init(Cipher.ENCRYPT_MODE, key);
+        byte[] encryptedBytes = cipher.doFinal(plainText.getBytes());
+        return Base64.getEncoder().encodeToString(encryptedBytes);
     }
 
-    public static Strign decrypt(String cipherText,  SecretKey key)
-    {
 
-    }
+
 
 
 
