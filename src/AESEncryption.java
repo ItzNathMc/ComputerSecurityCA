@@ -10,71 +10,70 @@ import java.io.IOException;
 public class AESEncryption {
     public static void main(String[] args) throws Exception {
         Scanner keyboard = new Scanner(System.in);
-        SecretKey key = null;
-        int choice = 0;
 
-        while (choice <1 || choice > 3)
-        {
-            menu();
-            try{
-                choice = keyboard.nextInt();
-                keyboard.nextLine();
-                if (choice < 1 || choice > 3)
-                {
-                    System.out.println("PLease enter a valid choice");
-                }
-            }catch(Exception e)
+        SecretKey key = generateKey();
+        String keyToString = Base64.getEncoder().encodeToString(key.getEncoded());
+
+        int choice = -1;
+
+        while (choice != 3){
+
+            while (choice <1 || choice > 3)
             {
-                System.out.println("Please enter a valid choice !");
-                keyboard.nextLine();
-            }
-        }
-        String fileName = "";
-        if (choice == 1)
-        {
-            String pattern="^.+\\.txt$";
-            String fileContent = "";
-            while (true){
-                System.out.println("Enter file name: ");
-                fileName = keyboard.nextLine();
-                if (!(fileName.matches(pattern)))
-                {
-                    System.out.println("Please enter a valid file name !");
-                    continue;
-                }
+                menu();
                 try{
-                    File inputFile = new File(fileName);
-                    Scanner input = new Scanner(inputFile);
-                    fileContent = "";
-                    while (input.hasNext())
+                    choice = keyboard.nextInt();
+                    keyboard.nextLine();
+                    if (choice < 1 || choice > 3)
                     {
-                        String current = input.next();
-                        fileContent += current;
-                        fileContent += " ";
+                        System.out.println("Please enter a valid choice");
                     }
-                    fileName = fileName.replace(".txt",""); //the txt is removed keeping only the name of the file.
-                    break;
-                }catch(Exception FileNotFoundException)
+                }catch(Exception e)
                 {
-                    System.out.println("File not found please try again!");
+                    System.out.println("Please enter a valid choice !");
+                    keyboard.nextLine();
                 }
-
-
             }
-            key = generateKey();
 
-            String keyToString = Base64.getEncoder().encodeToString(key.getEncoded());
-            String encryptedText = encrypt(fileContent,key);
+            String fileName = "";
+            if (choice == 1)
+            {
 
-            System.out.println("Key Generated : " + keyToString);
-            System.out.println();
+                String fileContent = fileSearcher();
 
-            FileWriter writer = new FileWriter(fileName+"Encrypted.txt");
-            writer.write(encryptedText);
-            writer.close();
+                String encryptedText = encrypt(fileContent,key);
 
-            System.out.println("File encrypted successfully ! New file containing the encrypted text is called : "+fileName+"Encrypted.txt");
+                System.out.println("Key Generated : " + keyToString);
+                System.out.println();
 
+                FileWriter writer = new FileWriter("EncryptedText.txt");
+                writer.write(encryptedText);
+                writer.close();
+
+                System.out.println("File encrypted successfully ! New file containing the encrypted text is called : EncryptedText.txt");
+                choice = -1;
+            }
+            else if (choice == 2)
+            {
+                String fileContent = fileSearcher();
+                boolean keyMatch = false;
+                while (!keyMatch)
+                {
+                    System.out.println("Enter the valid key: ");
+                    String userKey = keyboard.nextLine();
+                    if (!(userKey.equals(keyToString)))
+                    {
+                        System.out.println("Invalid Key, try again.");
+                        System.out.println(keyToString);
+                        System.out.println(userKey);
+                    }
+                    else
+                    {
+                        keyMatch = true;
+                    }
+                }
+                //the keyMatch is working fine. Next few step is to actually decrypt if the keys are the same. Also when the user is done reset the choice with -1 so it goes back to the start of the loop.
+            }
         }
 
     }
@@ -99,6 +98,46 @@ public class AESEncryption {
         cipher.init(Cipher.ENCRYPT_MODE, key);
         byte[] encryptedBytes = cipher.doFinal(plainText.getBytes());
         return Base64.getEncoder().encodeToString(encryptedBytes);
+    }
+
+    public static String decrypt(String cipherText, SecretKey key) throws Exception
+    {
+        Cipher cipher = Cipher.getInstance("AES");
+        cipher.init(Cipher.DECRYPT_MODE, key);
+        byte[] decryptedBytes = cipher.doFinal(Base64.getDecoder().decode(cipherText));
+        return new String(decryptedBytes);
+    }
+
+    public static String fileSearcher() throws Exception
+    {
+        String fileContent = "";
+        String pattern="^.+\\.txt$";
+        String fileName = "";
+        while (true){
+            Scanner keyboard = new Scanner(System.in);
+            System.out.println("Enter file name: ");
+            fileName = keyboard.nextLine();
+            if (!(fileName.matches(pattern)))
+            {
+                System.out.println("Please enter a valid file name !");
+                continue;
+            }
+            try{
+                File inputFile = new File(fileName);
+                Scanner input = new Scanner(inputFile);
+                fileContent = "";
+                while (input.hasNext())
+                {
+                    String current = input.next();
+                    fileContent += current;
+                    fileContent += " ";
+                }
+                return  fileContent;
+            }catch(Exception FileNotFoundException)
+            {
+                System.out.println("File not found please try again!");
+            }
+        }
     }
 
 
