@@ -5,22 +5,24 @@ public class AESEncryption {
     public static void main(String[] args) throws IOException
     {
         Scanner keyboard = new Scanner(System.in);
-        menu();
-        int choice;
-        try{
-            choice = keyboard.nextInt();
-            while (choice != 1 && choice != 2 && choice != 3)
+        int choice = 0;
+
+        while (choice <1 || choice > 3)
+        {
+            menu();
+            try{
+                choice = keyboard.nextInt();
+                if (choice < 1 || choice > 3)
+                {
+                    System.out.println("PLease enter a valid choice");
+                }
+            }catch(Exception e)
             {
                 System.out.println("Please enter a valid choice !");
-                menu();
-                choice = keyboard.nextInt();
-
+                keyboard.nextLine();
             }
-        } catch (Exception e) {
-            System.out.println("Only numbers allowed.");
-            menu();
         }
-        "Test";
+
 
 
 
