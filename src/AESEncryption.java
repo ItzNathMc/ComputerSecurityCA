@@ -8,8 +8,9 @@ import java.util.Base64;
 import java.util.Scanner;
 import java.io.IOException;
 public class AESEncryption {
-    public static void main(String[] args) throws IOException, NoSuchAlgorithmException {
+    public static void main(String[] args) throws Exception {
         Scanner keyboard = new Scanner(System.in);
+        SecretKey key = null;
         int choice = 0;
 
         while (choice <1 || choice > 3)
@@ -28,13 +29,14 @@ public class AESEncryption {
                 keyboard.nextLine();
             }
         }
+        String fileName = "";
         if (choice == 1)
         {
             String pattern="^.+\\.txt$";
             String fileContent = "";
             while (true){
                 System.out.println("Enter file name: ");
-                String fileName = keyboard.nextLine();
+                fileName = keyboard.nextLine();
                 if (!(fileName.matches(pattern)))
                 {
                     System.out.println("Please enter a valid file name !");
@@ -50,6 +52,7 @@ public class AESEncryption {
                         fileContent += current;
                         fileContent += " ";
                     }
+                    fileName = fileName.replace(".txt",""); //the txt is removed keeping only the name of the file.
                     break;
                 }catch(Exception FileNotFoundException)
                 {
@@ -58,16 +61,20 @@ public class AESEncryption {
 
 
             }
-            System.out.println(fileContent);
-
-            SecretKey key = generateKey();
+            key = generateKey();
 
             String keyToString = Base64.getEncoder().encodeToString(key.getEncoded());
-            System.out.println("Key Generated : " + keyToString);
+            String encryptedText = encrypt(fileContent,key);
 
-            FileWriter writer = new FileWriter("fileName"+"Encrypted.txt");
-            writer.write();
+            System.out.println("Key Generated : " + keyToString);
+            System.out.println();
+
+            FileWriter writer = new FileWriter(fileName+"Encrypted.txt");
+            writer.write(encryptedText);
             writer.close();
+
+            System.out.println("File encrypted successfully ! New file containing the encrypted text is called : "+fileName+"Encrypted.txt");
+
         }
 
     }
