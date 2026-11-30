@@ -12,6 +12,7 @@ public class AESEncryption {
             menu();
             try{
                 choice = keyboard.nextInt();
+                keyboard.nextLine();
                 if (choice < 1 || choice > 3)
                 {
                     System.out.println("PLease enter a valid choice");
@@ -22,23 +23,45 @@ public class AESEncryption {
                 keyboard.nextLine();
             }
         }
-
-
-
-
-
-
-
-
-        String pattern="^.+\\.txt$";
-
-        File inputFile = new File("evan.txt");
-        Scanner input = new Scanner(inputFile);
-        while (input.hasNext())
+        if (choice == 1)
         {
-            System.out.print(input.next() + " ");
-            System.out.println();
+            String pattern="^.+\\.txt$";
+
+            while (true){
+                System.out.println("Enter file name: ");
+                String fileName = keyboard.nextLine();
+                if (!(fileName.matches(pattern)))
+                {
+                    System.out.println("Please enter a valid file name !");
+                    continue;
+                }
+                try{
+                    File inputFile = new File(fileName);
+                    Scanner input = new Scanner(inputFile);
+                    while (input.hasNext())
+                    {
+                        System.out.print(input.next() + " ");
+                        System.out.println();
+                    }
+                    break;
+                }catch(Exception FileNotFoundException)
+                {
+                    System.out.println("File not found please try again!");
+                }
+            }
+
         }
+
+
+
+
+
+
+
+
+
+
+
     }
 
     public static void menu()
@@ -46,7 +69,7 @@ public class AESEncryption {
         System.out.println("--- Menu ---");
         System.out.println("1. Encrypt a file");
         System.out.println("2. Decrypt a file");
-        System.out.println("3.Quit");
+        System.out.println("3. Quit");
         System.out.print("Pick an option: ");
     }
 
