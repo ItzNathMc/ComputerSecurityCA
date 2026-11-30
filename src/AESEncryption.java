@@ -20,6 +20,7 @@ public class AESEncryption {
             System.out.println("Only numbers allowed.");
             menu();
         }
+        "Test";
 
 
 
