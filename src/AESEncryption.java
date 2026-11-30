@@ -1,4 +1,7 @@
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
 import java.io.File;
+import java.security.NoSuchAlgorithmException;
 import java.util.Scanner;
 import java.io.IOException;
 public class AESEncryption {
@@ -52,16 +55,6 @@ public class AESEncryption {
 
         }
 
-
-
-
-
-
-
-
-
-
-
     }
 
     public static void menu()
@@ -73,12 +66,24 @@ public class AESEncryption {
         System.out.print("Pick an option: ");
     }
 
+    public static SecretKey generateKey() throws NoSuchAlgorithmException {
+        KeyGenerator keyGen = KeyGenerator.getInstance("AES");
+        keyGen.init(128);
+        return keyGen.generateKey();
+    }
+
+    public static String encrypt(String plainText, SecretKey key)
+    {
+//for next time:  cipher the plain text and use key to encrypt
+    }
+
+    public static Strign decrypt(String cipherText,  SecretKey key)
+    {
+
+    }
+
+
 
 }
 
 
-//KeyGenerator keyGen = KeyGenerator.getInstance("AES");
-//
-//keyGen.init(128);
-//
-//SecretKey secretKey = keyGen.generateKey();
