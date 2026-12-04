@@ -46,37 +46,55 @@ public class AESEncryption {
                 System.out.println("Key Generated : " + keyToString);
                 System.out.println();
 
-                FileWriter writer = new FileWriter("EncryptedText.txt");
+                FileWriter writer = new FileWriter("evan.txt");
                 writer.write(encryptedText);
                 writer.close();
 
-                System.out.println("File encrypted successfully ! New file containing the encrypted text is called : EncryptedText.txt");
+                System.out.println("File encrypted successfully !");
                 choice = -1;
             }
             else if (choice == 2)
             {
                 String fileContent = fileSearcher();
                 boolean keyMatch = false;
+                System.out.println("Enter the valid key: ");
+                String userKey = keyboard.nextLine();
                 while (!keyMatch)
                 {
-                    System.out.println("Enter the valid key: ");
-                    String userKey = keyboard.nextLine();
                     if (!(userKey.equals(keyToString)))
                     {
-                        System.out.println("Invalid Key, try again.");
+                        System.out.println("Invalid Key, try again: ");
+                        userKey = keyboard.nextLine();
                         System.out.println(keyToString);
                         System.out.println(userKey);
                     }
                     else
                     {
                         keyMatch = true;
+                        choice = -1;
                     }
                 }
-                //the keyMatch is working fine. Next few step is to actually decrypt if the keys are the same. Also when the user is done reset the choice with -1 so it goes back to the start of the loop.
+
+                String decryptedText = decrypt(fileContent, key);
+
+                FileWriter writer = new FileWriter("evan.txt");
+                writer.write(decryptedText);
+                writer.close();
+
+                System.out.println("Decryption Complete.");
+
+
             }
         }
 
     }
+
+
+
+
+
+
+
 
     public static void menu()
     {
@@ -104,7 +122,11 @@ public class AESEncryption {
     {
         Cipher cipher = Cipher.getInstance("AES");
         cipher.init(Cipher.DECRYPT_MODE, key);
-        byte[] decryptedBytes = cipher.doFinal(Base64.getDecoder().decode(cipherText));
+
+        byte[] encryptedBytes = Base64.getDecoder().decode(cipherText);
+
+        byte[] decryptedBytes = cipher.doFinal(encryptedBytes);
+
         return new String(decryptedBytes);
     }
 
@@ -125,12 +147,10 @@ public class AESEncryption {
             try{
                 File inputFile = new File(fileName);
                 Scanner input = new Scanner(inputFile);
-                fileContent = "";
                 while (input.hasNext())
                 {
                     String current = input.next();
                     fileContent += current;
-                    fileContent += " ";
                 }
                 return  fileContent;
             }catch(Exception FileNotFoundException)
