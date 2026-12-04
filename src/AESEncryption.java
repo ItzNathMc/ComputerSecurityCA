@@ -65,8 +65,6 @@ public class AESEncryption {
                     {
                         System.out.println("Invalid Key, try again: ");
                         userKey = keyboard.nextLine();
-                        System.out.println(keyToString);
-                        System.out.println(userKey);
                     }
                     else
                     {
@@ -82,6 +80,8 @@ public class AESEncryption {
                 writer.close();
 
                 System.out.println("Decryption Complete.");
+                key = generateKey();
+                keyToString = Base64.getEncoder().encodeToString(key.getEncoded());
 
 
             }
@@ -122,11 +122,8 @@ public class AESEncryption {
     {
         Cipher cipher = Cipher.getInstance("AES");
         cipher.init(Cipher.DECRYPT_MODE, key);
-
         byte[] encryptedBytes = Base64.getDecoder().decode(cipherText);
-
         byte[] decryptedBytes = cipher.doFinal(encryptedBytes);
-
         return new String(decryptedBytes);
     }
 
@@ -147,10 +144,14 @@ public class AESEncryption {
             try{
                 File inputFile = new File(fileName);
                 Scanner input = new Scanner(inputFile);
-                while (input.hasNext())
+                while (input.hasNextLine())
                 {
-                    String current = input.next();
+                    String current = input.nextLine();
                     fileContent += current;
+                    if (input.hasNextLine())
+                    {
+                        fileContent += "\n";
+                    }
                 }
                 return  fileContent;
             }catch(Exception FileNotFoundException)
