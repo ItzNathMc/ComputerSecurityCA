@@ -71,7 +71,7 @@ public class AESEncryption {
             {
                 if (fileName.equals(""))
                 {
-                    System.out.println("No file was encrypted !");
+                    System.out.println("No file have been encrypted !");
                     choice = -1;
                     continue;
                 }
@@ -82,6 +82,18 @@ public class AESEncryption {
                 } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
+
+
+                String decryptedText = null;
+                try {
+                    decryptedText = decrypt(fileContent, key);
+                } catch (Exception e) {
+                    System.out.println("This file has never been encrypted ! Use an encrypted file !");
+                    choice = -1;
+                    continue;
+                }
+
+
                 boolean keyMatch = false;
                 System.out.println("Enter the valid key: ");
                 String userKey = keyboard.nextLine();
@@ -99,12 +111,7 @@ public class AESEncryption {
                     }
                 }
 
-                String decryptedText = null;
-                try {
-                    decryptedText = decrypt(fileContent, key);
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
-                }
+
 
                 FileWriter writer = new FileWriter(fileName+"Decrypted.txt");
                 writer.write(decryptedText);
