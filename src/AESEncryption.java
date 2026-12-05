@@ -93,7 +93,8 @@ public class AESEncryption {
                         choice = -1;
                     }
                 }
-
+                //I MISREAD THE FEKIGN SHEET I DONT NEED TO COMPARE KEY. TO DO !! TAKE THE USER KEY AND CHANGE IT TO A SECRETKEY OBJECT AND USE IT IN THE DECRYPT METHOD
+                //USE A TRY CATCH TO THEN OUTPUT A MESSAGE IF THE DECRYPTION IS UNSUCESSFUL. GOOD LUCK.
                 String decryptedText = null;
                 try {
                     decryptedText = decrypt(fileContent, key); //review this part of code for next time, im using the same key as before instead of using the key inputted for the decryption
