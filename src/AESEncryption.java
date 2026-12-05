@@ -10,7 +10,7 @@ import java.util.Scanner;
 public class AESEncryption {
     public static void main(String[] args) throws IOException, NoSuchAlgorithmException {
         Scanner keyboard = new Scanner(System.in);
-
+        String fileName = "";
         SecretKey key = generateKey();
         String keyToString = Base64.getEncoder().encodeToString(key.getEncoded());
 
@@ -38,10 +38,11 @@ public class AESEncryption {
 
             if (choice == 1)
             {
-                String fileName = getFileName(keyboard);
+                String file = getFileName(keyboard);
+                fileName = file.substring(0, file.lastIndexOf("."));
                 String fileContent = null;
                 try {
-                    fileContent = getFileContent(fileName);
+                    fileContent = getFileContent(file);
                 } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
@@ -68,10 +69,16 @@ public class AESEncryption {
 
             else if (choice == 2)
             {
-                String fileName = getFileName(keyboard);
+                if (fileName.equals(""))
+                {
+                    System.out.println("No file was encrypted !");
+                    choice = -1;
+                    continue;
+                }
+                String file = getFileName(keyboard);
                 String fileContent = null;
                 try {
-                    fileContent = getFileContent(fileName);
+                    fileContent = getFileContent(file);
                 } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
@@ -147,19 +154,19 @@ public class AESEncryption {
     public static String getFileName(Scanner keyboard)
     {
         String pattern="^.+\\.txt$";
-        String fileName = "";
+        String file = "";
         while (true){
             System.out.println("Enter file name: ");
-            fileName = keyboard.nextLine();
-            if (!(fileName.matches(pattern)))
+            file = keyboard.nextLine();
+            if (!(file.matches(pattern)))
             {
                 System.out.println("Please enter a valid file name !");
                 continue;
             }
             try{
-                File inputFile = new File(fileName);
+                File inputFile = new File(file);
                 Scanner input = new Scanner(inputFile);
-                return fileName.substring(0, fileName.lastIndexOf('.'));
+                return file;
             }catch(FileNotFoundException e)
             {
                 System.out.println("File not found please try again!");
@@ -167,12 +174,10 @@ public class AESEncryption {
         }
     }
 
-    public static String getFileContent(String fileName) throws Exception
+    public static String getFileContent(String file) throws Exception
     {
-        fileName = fileName+".txt";
-        System.out.println(fileName);
         String fileContent = "";
-        File inputFile = new File(fileName);
+        File inputFile = new File(file);
         Scanner input = new Scanner(inputFile);
         while (input.hasNextLine())
         {
