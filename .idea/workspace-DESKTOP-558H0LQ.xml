@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="0c26203f-24e3-4127-88fe-f78b10f8c22a" name="Changes" comment="commit1">
+      <change beforePath="$PROJECT_DIR$/evan.txt" beforeDir="false" afterPath="$PROJECT_DIR$/evan.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/AESEncryption.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/AESEncryption.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;ItzNathMc&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/ItzNathMc/ComputerSecurityCA.git&quot;,
+    &quot;accountId&quot;: &quot;a0ebbd4b-c371-416d-be47-5bbc44011740&quot;
+  }
+}</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000000427365783" />
+      <entry key="MS500" value="1.039906614731684" />
+      <entry key="S2" value="1.897040639700275" />
+      <entry key="S5" value="2.8315490811472728" />
+      <entry key="S10" value="3.3779935236957446" />
+      <entry key="S30" value="4.36801345473286" />
+      <entry key="S60" value="5.25779359069705" />
+      <entry key="M2" value="6.546996123327774" />
+      <entry key="M5" value="10.314781245776185" />
+      <entry key="M10" value="20.237120905473407" />
+      <entry key="M15" value="38.18991987174403" />
+      <entry key="M30" value="116.96459478425278" />
+      <entry key="H1" value="273.7188312353038" />
+      <entry key="H2" value="469.43515984198314" />
+      <entry key="H4" value="637.0444951404797" />
+      <entry key="D1" value="837.8647799587142" />
+      <entry key="W1" value="879.7686437147662" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="4.578999224341034E-172" />
+      <entry key="S10" value="2.139859627251537E-86" />
+      <entry key="S30" value="2.7763223393096484E-29" />
+      <entry key="S60" value="5.2918242813322954E-15" />
+      <entry key="M2" value="7.73632649133895E-8" />
+      <entry key="M5" value="0.0018871868099253621" />
+      <entry key="M10" value="0.0702663640812833" />
+      <entry key="M15" value="0.29433811518489345" />
+      <entry key="M30" value="1.729838910965865" />
+      <entry key="H1" value="4.97490232866867" />
+      <entry key="H2" value="8.80575612688523" />
+      <entry key="H4" value="11.83269821172742" />
+      <entry key="D1" value="15.208886753383858" />
+      <entry key="W1" value="15.884351614263364" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="8.631674728179748E-5" />
+      <entry key="MS500" value="0.16088263199362504" />
+      <entry key="S2" value="1.2505516565545336" />
+      <entry key="S5" value="2.422653738144535" />
+      <entry key="S10" value="3.1298445672463333" />
+      <entry key="S30" value="4.257861739148179" />
+      <entry key="S60" value="5.190485306067187" />
+      <entry key="M2" value="6.504752035276771" />
+      <entry key="M5" value="10.291136089383263" />
+      <entry key="M10" value="20.28874572704323" />
+      <entry key="M15" value="38.46674411891788" />
+      <entry key="M30" value="118.67467494993143" />
+      <entry key="H1" value="278.67332739709883" />
+      <entry key="H2" value="478.2247389333487" />
+      <entry key="H4" value="648.866743075962" />
+      <entry key="D1" value="853.0714815705566" />
+      <entry key="W1" value="895.6526703916616" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="DEPENDENCY_CHECKER_PROBLEMS_TAB" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MdzUnI2rzBgPMIQqNp9UhK5kEZ" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.AESEncryption.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Nathan/OneDrive - Dundalk Institute of Technology/year 2/Computer Security/ComputerSecurityCA&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;project.propVCSSupport.DirectoryMappings&quot;
+  }
+}</component>
+  <component name="RunManager">
+    <configuration name="AESEncryption" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="AESEncryption" />
+      <module name="ComputerSecurityCA" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.AESEncryption" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-2df11533d9fe-intellij.indexing.shared.core-IU-262.11879.100" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.11879.100" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="0c26203f-24e3-4127-88fe-f78b10f8c22a" name="Changes" comment="" />
+      <created>1795695252225</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795695252225</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="name change" />
+    <MESSAGE value="commit1" />
+    <option name="LAST_COMMIT_MESSAGE" value="commit1" />
+  </component>
+</project>
