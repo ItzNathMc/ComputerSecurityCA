@@ -1,5 +1,6 @@
 import javax.crypto.*;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.nio.charset.StandardCharsets;
 import java.security.InvalidKeyException;
@@ -35,27 +36,30 @@ public class AESEncryption {
                 }
             }
 
-            String fileName = "";
+
             if (choice == 1)
             {
-
-                String fileContent = fileSearcher();
+                String fileName = fileName();
+                String fileContent = fileContent(fileName);
 
                 String encryptedText = encrypt(fileContent,key);
 
                 System.out.println("Key Generated : " + keyToString);
                 System.out.println();
 
-                FileWriter writer = new FileWriter("evan.txt");
+                FileWriter writer = new FileWriter(fileName);
                 writer.write(encryptedText);
                 writer.close();
 
                 System.out.println("File encrypted successfully !");
                 choice = -1;
             }
+
+
             else if (choice == 2)
             {
-                String fileContent = fileSearcher();
+                String fileName = fileName();
+                String fileContent = fileContent(fileName);
                 boolean keyMatch = false;
                 System.out.println("Enter the valid key: ");
                 String userKey = keyboard.nextLine();
@@ -75,26 +79,21 @@ public class AESEncryption {
 
                 String decryptedText = decrypt(fileContent, key);
 
-                FileWriter writer = new FileWriter("evan.txt");
+                FileWriter writer = new FileWriter(fileName);
                 writer.write(decryptedText);
                 writer.close();
 
                 System.out.println("Decryption Complete.");
                 key = generateKey();
                 keyToString = Base64.getEncoder().encodeToString(key.getEncoded());
-
-
+            }
+            else
+            {
+                System.out.println("Exiting...");
             }
         }
 
     }
-
-
-
-
-
-
-
 
     public static void menu()
     {
@@ -127,9 +126,8 @@ public class AESEncryption {
         return new String(decryptedBytes);
     }
 
-    public static String fileSearcher() throws Exception
+    public static String fileName()
     {
-        String fileContent = "";
         String pattern="^.+\\.txt$";
         String fileName = "";
         while (true){
@@ -144,22 +142,31 @@ public class AESEncryption {
             try{
                 File inputFile = new File(fileName);
                 Scanner input = new Scanner(inputFile);
-                while (input.hasNextLine())
-                {
-                    String current = input.nextLine();
-                    fileContent += current;
-                    if (input.hasNextLine())
-                    {
-                        fileContent += "\n";
-                    }
-                }
-                return  fileContent;
-            }catch(Exception FileNotFoundException)
+                return fileName;
+            }catch(FileNotFoundException e)
             {
                 System.out.println("File not found please try again!");
             }
         }
     }
+
+    public static String fileContent(String fileName) throws Exception
+    {
+        String fileContent = "";
+        File inputFile = new File(fileName);
+        Scanner input = new Scanner(inputFile);
+        while (input.hasNextLine())
+        {
+            String current = input.nextLine();
+            fileContent += current;
+            if (input.hasNextLine())
+            {
+                fileContent += "\n";
+            }
+        }
+        return  fileContent;
+    }
+
 
 
 
