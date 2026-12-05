@@ -10,10 +10,8 @@ import java.util.Scanner;
 public class AESEncryption {
     public static void main(String[] args) throws IOException, NoSuchAlgorithmException {
         Scanner keyboard = new Scanner(System.in);
-        String fileName = "";
-        SecretKey key = generateKey();
-        String keyToString = Base64.getEncoder().encodeToString(key.getEncoded());
-
+        SecretKey key = null;
+        String keyToString = "";
         int choice = -1;
 
         while (choice != 3){
@@ -38,8 +36,10 @@ public class AESEncryption {
 
             if (choice == 1)
             {
+                key = generateKey();
+                keyToString = Base64.getEncoder().encodeToString(key.getEncoded());
                 String file = getFileName(keyboard);
-                fileName = file.substring(0, file.lastIndexOf("."));
+                String fileName = file.substring(0, file.lastIndexOf("."));
                 String fileContent = null;
                 try {
                     fileContent = getFileContent(file);
@@ -69,31 +69,14 @@ public class AESEncryption {
 
             else if (choice == 2)
             {
-                if (fileName.equals(""))
-                {
-                    System.out.println("No file have been encrypted !");
-                    choice = -1;
-                    continue;
-                }
                 String file = getFileName(keyboard);
+                String fileName = file.substring(0, file.lastIndexOf("."));
                 String fileContent = null;
                 try {
                     fileContent = getFileContent(file);
                 } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
-
-
-                String decryptedText = null;
-                try {
-                    decryptedText = decrypt(fileContent, key);
-                } catch (Exception e) {
-                    System.out.println("This file has never been encrypted ! Use an encrypted file !");
-                    choice = -1;
-                    continue;
-                }
-
-
                 boolean keyMatch = false;
                 System.out.println("Enter the valid key: ");
                 String userKey = keyboard.nextLine();
@@ -111,7 +94,14 @@ public class AESEncryption {
                     }
                 }
 
-
+                String decryptedText = null;
+                try {
+                    decryptedText = decrypt(fileContent, key); //review this part of code for next time, im using the same key as before instead of using the key inputted for the decryption
+                } catch (Exception e) {
+                    System.out.println("This file has never been encrypted ! Use an encrypted file !");
+                    choice = -1;
+                    continue;
+                }
 
                 FileWriter writer = new FileWriter(fileName+"Decrypted.txt");
                 writer.write(decryptedText);
@@ -142,7 +132,7 @@ public class AESEncryption {
         return keyGen.generateKey();
     }
 
-    public static String encrypt(String plainText, SecretKey key) throws Exception { //Cipher documentation taken from https://docs.oracle.com/javase/8/docs/api/javax/crypto/Cipher.html
+    public static String encrypt(String plainText, SecretKey key) throws Exception {
         Cipher cipher = Cipher.getInstance("AES");
         cipher.init(Cipher.ENCRYPT_MODE, key);
         byte[] encryptedBytes = cipher.doFinal(plainText.getBytes());
@@ -173,6 +163,7 @@ public class AESEncryption {
             try{
                 File inputFile = new File(file);
                 Scanner input = new Scanner(inputFile);
+                input.close();
                 return file;
             }catch(FileNotFoundException e)
             {
@@ -195,8 +186,13 @@ public class AESEncryption {
                 fileContent += "\n";
             }
         }
+        input.close();
         return  fileContent;
     }
 }
 
 
+//to do : allow the user to enter any key and then tell them if the decryption was successful or not.
+
+
+//Cipher documentation taken from https://docs.oracle.com/javase/8/docs/api/javax/crypto/Cipher.html
