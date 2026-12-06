@@ -79,7 +79,16 @@ public class AESEncryption {
             else if (choice == 2)
             {
                 String file = getFileName(keyboard);
-                String fileName = file.substring(0, file.lastIndexOf("E"));
+                String fileName = null;
+                try{
+                fileName = file.substring(0, file.lastIndexOf("E"));
+                }
+                catch(Exception e)
+                {
+                    System.out.println("File isnt encrypted, try again.");
+                    choice = -1;
+                    continue;
+                }
                 String fileContent = null;
                 try {
                     fileContent = getFileContent(file);
@@ -94,7 +103,7 @@ public class AESEncryption {
                     decryptedText = decrypt(fileContent, userKeyToSecure);
 
                 } catch (Exception e) {
-                    System.out.println("key is wrong or file isn't encrypted, try again!");
+                    System.out.println("key is wrong, try again!");
                     choice =-1;
                     continue;
                 }
