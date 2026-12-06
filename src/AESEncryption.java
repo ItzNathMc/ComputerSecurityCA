@@ -1,4 +1,9 @@
+
+//SecretKey documentation taken from https://docs.oracle.com/javase/8/docs/api/javax/crypto/SecretKey.html as well as
+//Cipher documentation taken from https://docs.oracle.com/javase/8/docs/api/javax/crypto/Cipher.html
+
 import javax.crypto.*;
+import javax.crypto.spec.SecretKeySpec;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileWriter;
@@ -44,14 +49,18 @@ public class AESEncryption {
                 try {
                     fileContent = getFileContent(file);
                 } catch (Exception e) {
-                    throw new RuntimeException(e);
+                    System.out.println("File reading failed, try again.");
+                    choice = -1;
+                    continue;
                 }
 
                 String encryptedText = null;
                 try {
                     encryptedText = encrypt(fileContent,key);
                 } catch (Exception e) {
-                    throw new RuntimeException(e);
+                    System.out.println("Encryption Failed, try again.");
+                    choice = -1;
+                    continue;
                 }
 
                 System.out.println("Key Generated : " + keyToString);
@@ -77,38 +86,24 @@ public class AESEncryption {
                 } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
-                boolean keyMatch = false;
-                System.out.println("Enter the valid key: ");
-                String userKey = keyboard.nextLine();
-                while (!keyMatch)
-                {
-                    if (!(userKey.equals(keyToString)))
-                    {
-                        System.out.println("Invalid Key, try again: ");
-                        userKey = keyboard.nextLine();
-                    }
-                    else
-                    {
-                        keyMatch = true;
-                        choice = -1;
-                    }
-                }
-                //I MISREAD THE FEKIGN SHEET I DONT NEED TO COMPARE KEY. TO DO !! TAKE THE USER KEY AND CHANGE IT TO A SECRETKEY OBJECT AND USE IT IN THE DECRYPT METHOD
-                //USE A TRY CATCH TO THEN OUTPUT A MESSAGE IF THE DECRYPTION IS UNSUCESSFUL. GOOD LUCK.
                 String decryptedText = null;
-                try {
-                    decryptedText = decrypt(fileContent, key); //review this part of code for next time, im using the same key as before instead of using the key inputted for the decryption
-                } catch (Exception e) {
-                    System.out.println("This file has never been encrypted ! Use an encrypted file !");
-                    choice = -1;
-                    continue;
+                while (true){
+                    try {
+                        System.out.println("Enter the valid key: ");
+                        String userKey = keyboard.nextLine();
+                        SecretKey userKeyToSecure = stringToKey(userKey);
+                        decryptedText = decrypt(fileContent, userKeyToSecure);
+                        break;
+                    } catch (Exception e) {
+                        System.out.println("key is wrong, try again!");
+                    }
                 }
-
                 FileWriter writer = new FileWriter(fileName+"Decrypted.txt");
                 writer.write(decryptedText);
                 writer.close();
 
                 System.out.println("Decryption Complete.");
+                choice = -1;
             }
             else
             {
@@ -190,10 +185,14 @@ public class AESEncryption {
         input.close();
         return  fileContent;
     }
+
+    public static SecretKey stringToKey(String keyString) {
+        byte[] decodedKey = Base64.getDecoder().decode(keyString);
+        return new SecretKeySpec(decodedKey, "AES");
+    }
+
+
 }
 
 
-//to do : allow the user to enter any key and then tell them if the decryption was successful or not.
 
-
-//Cipher documentation taken from https://docs.oracle.com/javase/8/docs/api/javax/crypto/Cipher.html
