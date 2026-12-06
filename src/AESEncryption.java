@@ -87,17 +87,18 @@ public class AESEncryption {
                     throw new RuntimeException(e);
                 }
                 String decryptedText = null;
-                while (true){
-                    try {
-                        System.out.println("Enter the valid key: ");
-                        String userKey = keyboard.nextLine();
-                        SecretKey userKeyToSecure = stringToKey(userKey);
-                        decryptedText = decrypt(fileContent, userKeyToSecure);
-                        break;
-                    } catch (Exception e) {
-                        System.out.println("key is wrong, try again!");
-                    }
+                try {
+                    System.out.println("Enter the valid key: ");
+                    String userKey = keyboard.nextLine();
+                    SecretKey userKeyToSecure = stringToKey(userKey);
+                    decryptedText = decrypt(fileContent, userKeyToSecure);
+
+                } catch (Exception e) {
+                    System.out.println("key is wrong or file isn't encrypted, try again!");
+                    choice =-1;
+                    continue;
                 }
+
                 FileWriter writer = new FileWriter(fileName+"Decrypted.txt");
                 writer.write(decryptedText);
                 writer.close();
