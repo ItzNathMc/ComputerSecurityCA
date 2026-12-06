@@ -79,7 +79,7 @@ public class AESEncryption {
             else if (choice == 2)
             {
                 String file = getFileName(keyboard);
-                String fileName = file.substring(0, file.lastIndexOf("."));
+                String fileName = file.substring(0, file.lastIndexOf("E"));
                 String fileContent = null;
                 try {
                     fileContent = getFileContent(file);
